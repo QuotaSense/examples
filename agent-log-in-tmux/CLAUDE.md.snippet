@@ -1,0 +1,9 @@
+## QuotaSense agent log
+
+Use the agent-log skill. Write one line with `quotasense log` when you:
+
+- start or finish a long task: `quotasense log --kind milestone "started: add search to the webapp"`
+- switch model or hand work to another agent: `quotasense log --kind switch "opus to sonnet for the test fixes"`
+- stop to wait for the 5h or weekly limit to reset: `quotasense log "waiting on the 5h limit"`
+
+Keep each line to 80 characters or fewer. Never put secrets, keys, prompt text, replies, file contents, code or project names in a line. Do not log routine steps.

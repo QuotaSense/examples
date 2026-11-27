@@ -1,0 +1,11 @@
+# QuotaSense in tmux: add these lines to ~/.tmux.conf, then run: tmux source-file ~/.tmux.conf
+# Needs jq. If the status bar stays empty, use the full path to quotasense (for example ~/.local/bin/quotasense).
+
+# The tmux add-on line (QuotaSense/addons, tmux folder): your quota at the right of the status bar.
+set -g status-interval 30
+set -g status-right-length 60
+set -g status-right '#(quotasense glance --json | jq -r "\"QS \" + .line")'
+
+# Prefix + L opens a pane under the current one with your agent log lines.
+# Change the path to where you cloned this repo.
+bind L split-window -v -l 12 "sh ~/quotasense-examples/agent-log-in-tmux/log-pane.sh"
